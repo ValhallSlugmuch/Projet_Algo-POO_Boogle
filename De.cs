@@ -9,6 +9,12 @@ public class De
     private char valeur;
     private Random random;
 
+    public char Valeur
+    {
+        get { return valeur; }
+        set { valeur = value; }
+    }
+
     public De()
     {
         random = new Random();
