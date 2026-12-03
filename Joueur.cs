@@ -2,6 +2,7 @@ using System;
 
 public class Joueur
 {
+    //Creation des attributs et constructeur
     private string nom;
     private int score;
     private List<string> lstMots;
@@ -28,7 +29,8 @@ public class Joueur
         this.score = 0;
         this.lstMots = new List<string>();
     }
-
+    
+    //Creation des methodes imposees
     public bool Contain(string mot)
     {
         if (mot == null || mot.Length == 0)
