@@ -1,6 +1,3 @@
-using System;
-using System.IO;
-
 public class Dictionnaire
 {
     private string[] mots;

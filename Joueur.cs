@@ -1,5 +1,3 @@
-using System;
-
 public class Joueur
 {
     //Creation des attributs et constructeur
