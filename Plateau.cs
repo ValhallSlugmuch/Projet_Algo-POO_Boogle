@@ -20,7 +20,7 @@ namespace Projet
 
     public void CreerDesDes(List<char> reserve, Random r)
     {
-        for (int i = 0; i < plateauDeJeu.GetLength(0) * plateauDeJeu.GetLength(1); i++)
+        for (int i = 0; i < 16; i++)
         {
             De cube = new De(reserve, r);
             ListeDe.Add(cube);
@@ -37,9 +37,54 @@ namespace Projet
             for (int j = 0; j < plateau.GetLength(1); j++)
             {
                 ListeDe[n].Lance(r);
-                this.plateauDeJeu[i, j] = ListeDe[n].FaceVisible();
+                this.plateauDeJeu[i, j] = ListeDe[n].FaceVisible;
                 n++;
+                if (n >= ListeDe.Count)
+                    n = 0;
+                
+            }        }
+    }
+
+    public bool Test_Plateau (string mot)
+    {
+        int n = 0;   
+        for (int i = 0; i < plateauDeJeu.GetLength(0); i++)
+        {
+            for (int j = 0; j < plateauDeJeu.GetLength(1); j++)
+            {
+                if (plateauDeJeu[i, j] == mot[n])
+                {
+                    
+                }
             }
         }
     }
-}}
+
+    public bool Test_Plateau(string mot, int x, int y, int index)
+    {
+        int gauche = (x == 0) ? 0 : -1;
+        int droite = (x == plateauDeJeu.GetLength(0) - 1) ? 0 : 1;
+        int haut = (y == 0) ? 0 : -1;
+        int bas = (y == plateauDeJeu.GetLength(1) - 1) ? 0 : 1;
+        bool v = false;
+
+        if (index == mot.Length-1)
+        {
+            return true; // Tous les caractères du mot ont été trouvés
+        }
+        for (int i = gauche; i <= droite; i++)
+        {
+            for (int j = haut; j <= bas; j++)
+            {
+                if (i == 0 && j == 0) continue; // Ignore la case actuelle
+                if (plateauDeJeu[x + i, y + j] == mot[index + 1])
+                {
+                    v = Test_Plateau(mot, x + i, y + j, index + 1); // Appel récursif pour le caractère suivant
+                    if (v) return true; // Si le mot est trouvé, on peut arrêter la recherche
+                }
+            }
+        }
+        return false; // Aucun caractère correspondant trouvé dans les cases adjacentes
+    }
+}
+}
