@@ -58,7 +58,7 @@ namespace Projet
         {
             string description = "Dictionnaire en " + this.langue + " : " + this.mots.Length + " mots\n";
 
-            // 1. Nombre de mots par longueur
+            /// Nombre de mots par longueur
             int longueurMax = 0;
             for (int i = 0; i < this.mots.Length; i++)
             {
@@ -83,7 +83,7 @@ namespace Projet
                 }
             }
 
-            // 2. Nombre de mots par première lettre
+            /// Nombre de mots par première lettre
             int[] nbParLettre = new int[26];
             for (int i = 0; i < this.mots.Length; i++)
             {
@@ -105,8 +105,7 @@ namespace Projet
         }
 
         /// Teste si un mot appartient au dictionnaire (recherche dichotomique récursive).
-        /// mot : le mot à chercher.
-        /// Retourne : true si le mot est dans le dictionnaire, false sinon.
+        
         public bool RechDichoRecursif(string mot)
         {
             if (mot == null || mot.Length == 0)
@@ -117,14 +116,10 @@ namespace Projet
         }
 
         /// Recherche dichotomique récursive entre les indices debut et fin du tableau trié.
-        /// À chaque appel, on compare le mot avec celui du milieu et on ne garde que la moitié utile.
-        /// mot : le mot à chercher (en majuscules).
-        /// debut : premier indice de la zone de recherche.
-        /// fin : dernier indice de la zone de recherche.
-        /// Retourne : true si le mot est trouvé, false sinon.
+        
         private bool RechDichoRecursif(string mot, int debut, int fin)
         {
-            // Cas d'arrêt : la zone de recherche est vide
+            // Cas d'arrêt si la zone de recherche est vide
             if (debut > fin)
             {
                 return false;
@@ -147,7 +142,7 @@ namespace Projet
             }
         }
 
-        /// Trie le tableau de mots par ordre alphabétique avec le tri rapide (QuickSort).
+        /// Trie le tableau de mots par ordre alphabétique avec le tri rapide 
         public void Tri_QuickSort()
         {
             if (this.mots.Length > 1)
@@ -157,10 +152,7 @@ namespace Projet
         }
 
         /// Tri rapide récursif de la zone du tableau comprise entre debut et fin.
-        /// On choisit le mot du milieu comme pivot, on place à gauche les mots plus petits
-        /// et à droite les mots plus grands, puis on trie chaque partie de la même façon.
-        /// debut : premier indice de la zone à trier.
-        /// fin : dernier indice de la zone à trier.
+        
         private void QuickSort(int debut, int fin)
         {
             string pivot = this.mots[(debut + fin) / 2];
