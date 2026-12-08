@@ -1,4 +1,8 @@
-public class Joueur
+using System;
+
+namespace Projet
+{
+    public class Joueur
 {
     //Creation des attributs et constructeur
     private string nom;
@@ -55,3 +59,4 @@ public class Joueur
         return $"Nom: {nom}, Score: {score}, Mots: {string.Join(", ", lstMots)}";
     } 
 } 
+}
