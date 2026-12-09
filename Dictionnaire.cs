@@ -141,7 +141,7 @@ namespace Projet
                 return RechDichoRecursif(mot, debut, milieu - 1);      // chercher dans la moitié gauche
             }
         }
-
+         
         /// Trie le tableau de mots par ordre alphabétique avec le tri rapide 
         public void Tri_QuickSort()
         {
