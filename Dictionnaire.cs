@@ -5,7 +5,7 @@ namespace Projet
 {
     
     /// Classe qui importe un dictionnaire de mots à partir d'un fichier texte et permet de rechercher des mots dans ce dictionnaire.
-    /// Les dictionnaires sont triés par ordre alphabétique
+    /// Les mots du dictionnaire sont triés par ordre alphabétique
     
     public class Dictionnaire
     {
