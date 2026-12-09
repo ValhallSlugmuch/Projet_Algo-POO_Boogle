@@ -1,98 +1,99 @@
 using System;
+using System.Collections.Generic;
 
 namespace Projet
 {
+    
+    ///  Classe qui réprésente le plateau du jeu. Un tableau carré de dés.
+    /// La lettre visible de chaque dé forme la grille sur laquelle les joueurs peuvent former des mots.
+    
     public class Plateau
     {
-        private char[,] plateauDeJeu;
-        private List<De> ListeDe;
+        private De[,] des; // Tableau de dés représentant le plateau
+        private int taille; // Taille du plateau (4x4 par défaut)
 
-        public char[,] PlateauDeJeu
+        /// Constructeur : crée un plateau de taille n x n à partir des lettres de Lettres.txt.
+        public Plateau(int taille, string cheminLettres, Random r)
         {
-            get { return plateauDeJeu; }
-            set { plateauDeJeu = value; }
-        }
-
-        public Plateau(int x, int y)
-        {
-            this.plateauDeJeu = new char[x, y];
-            this.ListeDe = this.CreerDesDes(reserve, new Random()); //je sais que dicoreserve existe pas mais il faut l'implementer et faire la modif ici
-        }
-
-        public void CreerDesDes(List<char> reserve, Random r)
-        {
-            for (int i = 0; i < 16; i++)
+            if (taille < 1)
             {
-                De cube = new De(reserve, r);
-                ListeDe.Add(cube);
+                throw new ArgumentException("La taille du plateau doit être supérieure ou égale à 1.");
             }
+            this.taille = taille;
+            this.des = new De[taille, taille];
+
+            List<char> reserve = ChargerReserve(cheminLettres); // Charger la réserve de lettres à partir du fichier Lettres.txt
+
+            for (int i = 0; i < taille; i++)
+            {
+                for (int j = 0; j < taille; j++)
+                {
+                    this.des[i, j] = new De(reserve, r); // Créer un dé pour chaque case du plateau
+                }
+            }
+
         }
 
-
-        public void RemplirPlateau(char[,] plateau)
+        public int Taille
         {
-            int n = 0;
-            Random r = new Random();
-            for (int i = 0; i < plateau.GetLength(0); i++)
-            {
-                for (int j = 0; j < plateau.GetLength(1); j++)
-                {
-                    ListeDe[n].Lance(r);
-                    this.plateauDeJeu[i, j] = ListeDe[n].FaceVisible;
-                    n++;
-                    if (n >= ListeDe.Count)
-                        n = 0;
+            get { return this.taille; }
+        }
 
+        public void Lancer(Random r)
+        {
+            for (int i = 0; i < taille; i++)
+            {
+                for (int j = 0; j < taille; j++)
+                {
+                    this.des[i, j].Lance(r); // Lancer chaque dé pour obtenir une nouvelle face visible
                 }
             }
         }
 
-        public bool Test_Plateau(string mot)
+        public char Lettre(int i, int j)
         {
-            int n = 0;
-            bool v = false;
-
-            for (int i = 0; i < plateauDeJeu.GetLength(0); i++)
-            {
-                for (int j = 0; j < plateauDeJeu.GetLength(1); j++)
-                {
-                    v = false;
-                    if (plateauDeJeu[i, j] == mot[n])
-                    {
-                        v = Test_Plateau(mot, i, j, n + 1);
-                        if (v)    
-                            break;
-                    }
-                }
-            }
-            return v;
+            return this.des[i, j].FaceVisible; // Retourne la lettre visible du dé à la position (i, j)
         }
 
-        public bool Test_Plateau(string mot, int x, int y, int index)
+        public string toString()
         {
-            int gauche = (x == 0) ? 0 : -1;
-            int droite = (x == plateauDeJeu.GetLength(0) - 1) ? 0 : 1;
-            int haut = (y == 0) ? 0 : -1;
-            int bas = (y == plateauDeJeu.GetLength(1) - 1) ? 0 : 1;
-            bool v = false;
-
-            if (index == mot.Length - 1)
+            string description = "";
+            for (int i = 0; i < taille; i++)
             {
-                return true; // Tous les caractères du mot ont été trouvés
-            }
-            for (int i = gauche; i <= droite; i++)
-            {
-                for (int j = haut; j <= bas; j++)
+                for (int j = 0; j < taille; j++)
                 {
-                    if (i == 0 && j == 0) continue; // Ignore la case actuelle
-                    if (plateauDeJeu[x + i, y + j] == mot[index + 1])
-                    {
-                        v = Test_Plateau(mot, x + i, y + j, index + 1); // Appel récursif pour le caractère suivant
-                        if (v) return true; // Si le mot est trouvé, on peut arrêter la recherche
-                    }
+                    description += this.des[i, j].FaceVisible + " "; // Ajouter la lettre visible du dé à la description
                 }
+                description += "\n"; // Nouvelle ligne après chaque rangée
             }
-            return false; // Aucun caractère correspondant trouvé dans les cases adjacentes
+            return description;
         }
+
+        public bool Test_Plateau(string mot, Dictionnaire dictionnaire) /// Teste si le mot est valide sur le plateau dans la langue du dictionnaire
+        {
+            if (mot == null || mot.Trim().Lengh < 2)
+            {
+                return false;
+            }
+
+            mot = mot.Trim().ToUpper();
+
+            if (!dictionnaire.RechDichoRecursif(mot))
+            {
+                return false; // Le mot n'est pas dans le dictionnaire
+            }
+
+
+            /// En cours de dev
+           
+        }
+        
+            
+        
+
+        
+
+            
+        
     }
 }
