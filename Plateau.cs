@@ -34,6 +34,18 @@ namespace Projet
 
         }
 
+        public void Afficher()
+        {
+            for (int i = 0; i < taille; i++)
+            {
+                for (int j = 0; j < taille; j++)
+                {
+                    Console.Write(this.des[i, j].FaceVisible + " "); // Afficher la lettre visible du dé à la position (i, j)
+                }
+                Console.WriteLine(); // Nouvelle ligne après chaque rangée
+            }
+        }
+
         public int Taille
         {
             get { return this.taille; }
@@ -71,7 +83,7 @@ namespace Projet
 
         public bool Test_Plateau(string mot, Dictionnaire dictionnaire) /// Teste si le mot est valide sur le plateau dans la langue du dictionnaire
         {
-            if (mot == null || mot.Trim().Lengh < 2)
+            if (mot == null || mot.Trim().Length < 2)
             {
                 return false;
             }
@@ -85,7 +97,7 @@ namespace Projet
 
 
             /// En cours de dev
-           
+           // frere met des descrpitions dans tes commits s'il te plait sinon je sais pas ce que tu fais
         }
         
             
