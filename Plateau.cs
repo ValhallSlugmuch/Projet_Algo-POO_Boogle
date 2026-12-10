@@ -95,9 +95,83 @@ namespace Projet
                 return false; // Le mot n'est pas dans le dictionnaire
             }
 
+            for (int i = 0; i < this.taille; i++)
+            {
+                for (int j = 0; j < this.taille; j++)
+                {
+                    if (Chercher(mot, 0, i, j, utilise))
+                    {
+                        return true;
+                    }
+                }
+            }
+            return false; // Le mot n'a pas été trouvé sur le plateau
 
-            /// En cours de dev
-           // frere met des descrpitions dans tes commits s'il te plait sinon je sais pas ce que tu fais
+        }
+
+        private bool Chercher(string mot, int index, int ligne, int colonne, bool[,] utilise)
+        {
+            if (ligne < 0 || ligne >= this.taille || colonne < 0 || colonne >= this.taille)
+            {
+                return false; // Hors des limites du plateau
+            }
+
+            if (utilise[ligne, colonne] || this.des[ligne, colonne].FaceVisible != mot[index])
+            {
+                return false; // La case a déjà été utilisée ou la lettre ne correspond pas
+            }
+
+            if (index == mot.Length - 1)
+            {
+                return true; // Le mot a été trouvé
+            }
+
+            utilise[ligne, colonne] = true; // Marquer la case comme utilisée
+
+            // On explore les cases adjacentes (8 directions)
+            for (int dl = -1; dl <= 1; dl++)
+            {
+                for (int dc = -1; dc <= 1; dc++)
+                {
+                    if (dl != 0 || dc != 0) // Ne pas rester sur la même case
+                    {
+                        if (Chercher(mot, index + 1, ligne + dl, colonne + dc, utilise))
+                        {
+                            return true; // Le mot a été trouvé dans une direction adjacente
+                        }
+                    }
+                }
+            }
+
+            utilise[ligne, colonne] = false; // La case n'est plus utilisée pour d'autres chemins
+            return false; // Le mot n'a pas été trouvé à partir de cette position
+        }
+
+        private List<char> ChargerReserve(string cheminLettres)
+        {
+            if (!File.Exists(cheminLettres))
+            {
+                throw new FileNotFoundException($"Le fichier n'a pas été trouvé.");
+            }
+
+            List<char> reserve = new List<char>();
+            string[] lignes = File.ReadAllLines(cheminLettres);
+            for (int i = 0; i < lignes.Length; i++)
+            {
+                if (lignes[i].Trim().Length == 0)
+                {
+                    continue; // Ignorer les lignes vides
+                }
+
+                string[] morceaux = lignes[i].Split(",");
+                char lettre = char.ToUpper(morceaux[0].Trim()[0]); // Prendre la première lettre de chaque ligne
+                int nombre = int.Parse(morceaux[1].Trim()); // Prendre le nombre associé à la lettre
+                for (int k = 0; k < nombre; k++)
+                {
+                    reserve.Add(lettre); // Ajouter la lettre à la réserve le nombre de fois spécifié
+                }
+            }
+            return reserve;
         }
         
             
