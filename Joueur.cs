@@ -7,7 +7,7 @@ namespace Projet
     {
         private string nom;
         private int score;
-        private Dictionary<string, int> motsTrouves;
+        private Dictionary<string, int> motsTrouves; // Dictionnaire pour stocker les mots trouvés et le nombre de fois qu'ils ont été trouvés
 
         public Joueur(string nom)
         {
@@ -35,7 +35,7 @@ namespace Projet
             get { return this.motsTrouves; }
         }
 
-        public bool Contain(string mot)
+        public bool Contain(string mot) /// Vérifie si le mot a déjà été trouvé par le joueur
         {
             if (mot == null || mot.Trim() == "")
             {
