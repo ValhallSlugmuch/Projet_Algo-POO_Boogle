@@ -97,6 +97,7 @@ namespace Projet
 
             for (int i = 0; i < this.taille; i++)
             {
+                bool[,] utilise = new bool[this.taille, this.taille]; // Tableau pour marquer les cases déjà utilisées
                 for (int j = 0; j < this.taille; j++)
                 {
                     if (Chercher(mot, 0, i, j, utilise))

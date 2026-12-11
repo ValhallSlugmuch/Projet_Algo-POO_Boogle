@@ -59,14 +59,14 @@ namespace Projet
             Console.WriteLine("\nChargement du dictionnaire...");
             if (choix == "1")
             {
-                this.dictionnaire = new Dictionnaire(Path.Combine(this.dossier, "MotsPossiblesFR.txt"));
+                this.dictionnaire = new Dictionnaire(Path.Combine(this.dossier, "MotsPossiblesFR.txt"), "Français");
                 
                 this.cheminLettres = Path.Combine(this.dossier, "Lettre_FR.txt");
                 
             }
             else
             {
-                this.dictionnaire = new Dictionnaire(Path.Combine(this.dossier, "MotsPossiblesEN.txt"));
+                this.dictionnaire = new Dictionnaire(Path.Combine(this.dossier, "MotsPossiblesEN.txt"), "Anglais");
                 
                 this.cheminLettres = Path.Combine(this.dossier, "Lettre_EN.txt");
                 
@@ -208,7 +208,7 @@ namespace Projet
             else
             {
                 int points = CalculerScore(mot);
-                motDuTour.Add(mot);
+                motsDuTour.Add(mot);
                 joueur.Add_Score(points);
                 joueur.Add_Mot(mot);
                 Console.WriteLine("Mot valide ! Vous gagnez " + points + " points.");
@@ -232,7 +232,7 @@ namespace Projet
         private void AfficherResultats()
         {
             Console.WriteLine("\n---Résultats de la partie---");
-            for (int i = 0; i < this.joueurs.Lenght; i++)
+            for (int i = 0; i < this.joueurs.Length; i++)
             {
                 Console.WriteLine(this.joueurs[i].toString());
             }
@@ -293,5 +293,35 @@ namespace Projet
             }
         }
 
-    }
+        /// Lit le fichier de lettres (format : lettre,nombre,poids) et retourne le poids de chaque lettre.
+        /// chemin : chemin du fichier de lettres.
+        /// Retourne : tableau de 26 poids (case 0 pour A, ..., case 25 pour Z).
+        private int[] ChargerPoids(string chemin)
+        {
+            if (!File.Exists(chemin))
+            {
+                throw new FileNotFoundException("Le fichier de lettres est introuvable : " + chemin);
+            }
+
+            int[] poids = new int[26];
+            string[] lignes = File.ReadAllLines(chemin);
+
+            for (int i = 0; i < lignes.Length; i++)
+            {
+                if (lignes[i].Trim().Length == 0)
+                {
+                    continue;
+                }
+
+                string[] morceaux = lignes[i].Split(',');
+                int position = char.ToUpper(morceaux[0].Trim()[0]) - 'A';
+                if (position >= 0 && position < 26 && morceaux.Length >= 3)
+                {
+                    poids[position] = int.Parse(morceaux[2].Trim());
+                }
+            }
+            return poids;
+        }
+
+    }       
 }

@@ -11,7 +11,7 @@ namespace Projet
 
         public Joueur(string nom)
         {
-            if (this.nom == null || this.nom.Trim() == "")
+            if (nom == null || nom.Trim() == "")
             {
                 throw new ArgumentException("Le nom du joueur ne peut pas être vide.");
             }
