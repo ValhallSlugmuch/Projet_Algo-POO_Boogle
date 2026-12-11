@@ -269,6 +269,19 @@ namespace Projet
                 Console.WriteLine("\nIl y a une égalité entre " + gagnant + " avec " + meilleurScore + " points !");
             }
 
+            Console.WriteLine("\nCréation des nuages de mots...");
+            NuageDeMots nuage = new NuageDeMots(this.r);
+            string dossierNuages = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Nuages");
+
+            for (int i = 0; i < this.joueurs.Length; i++)
+            {
+                string chemin = nuage.Generer(this.joueurs[i], dossierNuages);
+                Console.WriteLine("Nuage de " + this.joueurs[i].Nom + " : " + chemin);
+
+                // Ouvre l'image automatiquement
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(chemin) { UseShellExecute = true });
+            }
+
             
         }
 
