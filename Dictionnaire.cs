@@ -28,14 +28,20 @@ namespace Projet
 
             // Lecture du fichier puis découpe des mots
             string contenu = File.ReadAllText(cheminFichier);
-            char[] separateurs = { ' ', '\r', '\n', '\t' }; /// Les séparateurs sont les espaces, les retours à la ligne et les tabulations
-            this.mots = contenu.Split(separateurs, StringSplitOptions.RemoveEmptyEntries); /// On supprime les entrées vides pour éviter les mots vides dans le dictionnaire
+            string[] morceaux = contenu.Split(' ');
 
-            // Tous les mots sont mis en majuscules pour que les comparaisons soient cohérentes
-            for (int i = 0; i < this.mots.Length; i++)
+            List<string> listeMots = new List<string>();
+            for (int i = 0; i < morceaux.Length; i++)
             {
-                this.mots[i] = this.mots[i].Trim().ToUpper(); 
+                string mot = morceaux[i].Trim().ToUpper();   // Trim enlève les retours à la ligne éventuels
+                if (mot.Length > 0)                          // on ignore les morceaux vides
+                {
+                    listeMots.Add(mot);
+                }
             }
+            this.mots = listeMots.ToArray();
+
+            
 
             Tri_QuickSort();
         }
